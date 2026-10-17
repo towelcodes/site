@@ -85,7 +85,7 @@
     });
 </script>
 
-<div class="flex flex-col gap-2 font-pixel overflow-clip">
+<div class="flex flex-col gap-2 overflow-clip">
     {#key online_status}
         <div class="w-min px-2 flex" transition:fade={{ duration: 200 }}>
             <svg

@@ -97,7 +97,7 @@
 </script>
 
 <div>
-    <div class="font-pixel text-ctp-subtext0">top tracks this week</div>
+    <div class="text-ctp-subtext0">top tracks this week</div>
 
     <div class="w-xs h-16 bg-ctp-surface0 border-ctp-surface0 border-4 rounded">
         {#if recordings.length === 0}
@@ -132,7 +132,7 @@
                         </div>
                         <div
                             use:keepInViewport
-                            class="hidden group-hover:block fixed w-min text-nowrap text-tiny font-pixel *:bg-ctp-surface2 *:px-1"
+                            class="hidden group-hover:block fixed w-min text-nowrap text-tiny *:bg-ctp-surface2 *:px-1"
                         >
                             <div class="leading-2.5">
                                 {recording.track_name}
