@@ -16,30 +16,31 @@ const commitShort = COMMIT_HASH.substring(0, 7);
         `(${getRelativeTime(COMMIT_TIME)})`;
 </script>
 
-{
-    PROD == "true" && (
-        <img
-            src="https://count.getloli.com/@:towelcodes?theme=3d-num"
-            width="150"
-            class="mx-auto"
-        />
-    )
-}
+{PROD == "true" && (
+    <img
+        src="https://count.getloli.com/@:towelcodes?theme=3d-num"
+        width="150"
+        class="mx-auto"
+    />
+)}
 <footer
     class="text-center
     align-text-bottom
     font-pixel
     text-ctp-overlay0
-    my-4
+    mt-4
     pb-4
     text-xs"
 >
     <p>hand coded by me</p>
     <p>
-        background from <a
+        background from{" "}
+        <a
             href="https://github.com/orangci/walls-catppuccin-mocha"
-            class="underline">orangci</a
+            class="underline"
         >
+            orangci
+        </a>
     </p>
     <div class="flex justify-center items-center gap-2">
         <GitBranch class="w-3" />
