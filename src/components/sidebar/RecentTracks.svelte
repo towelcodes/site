@@ -2,16 +2,35 @@
     import { onMount } from "svelte";
     import { blur } from "svelte/transition";
 
-    interface TopTrack {
-        name: string;
-        artist: string;
-        mbid: string;
-        playcount: number;
-        url: string;
+    interface ListenBrainzRecording {
+        artist_name: string;
+        artists: {
+            artist_credit_name: string;
+            artist_mbid?: string;
+        }[];
+        release_name: string;
+        track_name: string;
+        listen_count: number;
+        recording_mbid: string;
+        release_mbid: string;
+        caa_release_mbid: string;
+        caa_recording_mbid: string;
     }
 
-    interface TopTracksResponse {
-        tracks: TopTrack[];
+    interface SongsResponse {
+        payload: {
+            count: number;
+            total_recording_count: number;
+            recordings: ListenBrainzRecording[];
+        };
+    }
+
+    interface AlbumsResponse {
+        payload: {
+            count: number;
+            total_recording_count: number;
+            recordings: ListenBrainzRecording[];
+        };
     }
 
     // position a fixed popup so it never overflows the viewport; if it would go
@@ -63,7 +82,7 @@
         };
     }
 
-    let tracks: TopTrack[] = $state([]);
+    let recordings: ListenBrainzRecording[] = $state([]);
 
     // load data
     onMount(async () => {
@@ -72,9 +91,8 @@
             console.error(res);
             return;
         }
-        const data = (await res.json()) as TopTracksResponse;
-        tracks = data.tracks;
-        console.log(tracks);
+        const data = (await res.json()) as SongsResponse;
+        recordings = data.payload.recordings;
     });
 </script>
 
@@ -82,7 +100,7 @@
     <div class="text-ctp-subtext0">top tracks this week</div>
 
     <div class="w-xs h-16 bg-ctp-surface0 border-ctp-surface0 border-4 rounded">
-        {#if tracks.length === 0}
+        {#if recordings.length === 0}
             <div
                 class="flex h-full items-center px-2 font-pixel text-ctp-subtext0"
             >
@@ -92,29 +110,23 @@
             <div
                 class="inline-flex items-center justify-center gap-2 h-full w-max"
             >
-                {#each tracks as track}
+                {#each recordings as recording}
                     <div
                         class="group relative shrink-0 flex gap-1 border-0 border-ctp-surface1 hover:border-2 transition ease-out"
                         transition:blur={{ duration: 200 }}
                     >
                         <div class="hover:scale-125 transition ease-out">
                             <img
-                                src={track.mbid
-                                    ? `/music/songs/${track.mbid}`
+                                src={recording.release_mbid
+                                    ? `/music/cover/${recording.caa_release_mbid}`
                                     : "/placeholder.svg"}
-                                alt={track.name}
+                                alt={recording.track_name}
                                 class="h-14 w-14 overflow-clip transition-opacity opacity-0 bg-ctp-crust"
                                 onload={(e) => {
                                     e.currentTarget.classList.replace(
                                         "opacity-0",
                                         "opacity-100",
                                     );
-                                }}
-                                onerror={(e) => {
-                                    // no artwork for this track; avoid a reload loop
-                                    const img = e.currentTarget as HTMLImageElement;
-                                    img.onerror = null;
-                                    img.src = "/placeholder.svg";
                                 }}
                                 />
                         </div>
@@ -123,10 +135,10 @@
                             class="hidden group-hover:block fixed w-min text-nowrap text-tiny *:bg-ctp-surface2 *:px-1"
                         >
                             <div class="leading-2.5">
-                                {track.name}
+                                {recording.track_name}
                             </div>
                             <div class="text-ctp-subtext0">
-                                {track.artist}
+                                {recording.artist_name}
                             </div>
                         </div>
                     </div>
