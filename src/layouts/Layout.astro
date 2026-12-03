@@ -1,4 +1,5 @@
 ---
+import Wooper from "../assets/wooper/wooper1.gif";
 import Yuuri from "../assets/bg/yuuri.png";
 import { Image } from "astro:assets";
 import { ViewTransitions } from "astro:transitions";
@@ -78,6 +79,15 @@ const { title, accent = "ctp-green", returnHome = false } = Astro.props;
             </div>
 
             <Footer />
+
+            <div class="absolute bottom-0 left-4">
+                <Image
+                    src={Wooper}
+                    alt=""
+                    class="-z-10 block opacity-80 -scale-x-100"
+                    width="64"
+                />
+            </div>
 
             <div class="hidden md:block absolute bottom-0 right-0">
                 <Image
