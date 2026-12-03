@@ -17,7 +17,7 @@
     let presence_data = $state(defaultLanyardResponse);
     let online_status = $derived(presence_data.discord_status);
     let online = $derived(online_status !== "offline");
-    let activites: Activity[] | undefined = $derived(presence_data.activities);
+    let activities: Activity[] | undefined = $derived(presence_data.activities);
     let listening_to_spotify = $derived(presence_data.listening_to_spotify);
     let spotify = $derived(presence_data.spotify);
 
@@ -103,19 +103,38 @@
 
     {#if spotify}
         <div transition:fade={{ duration: 200 }}>
-            <div class="relative">
-                <div class="text-ctp-subtext0">listening to</div>
-                {#key spotify.song}
-                    <div
-                        class="relative left-5"
-                        transition:blur={{ duration: 200 }}
-                    >
-                        {spotify!.song}
-                        <span class="text-ctp-subtext0">-</span>
-                        {spotify!.artist}
-                    </div>
-                {/key}
+            <div class="relative flex flex-row items-center gap-2">
+                <img src={spotify.album_art_url ?? "/placeholder.webp"} alt="" class="h-8 rounded" />
+                <div>
+                    <div class="text-ctp-subtext0">listening to</div>
+                    {#key spotify.song}
+                        <div
+                            transition:blur={{ duration: 200 }}
+                        >
+                            {spotify!.song}
+                            <span class="text-ctp-subtext0">-</span>
+                            {spotify!.artist}
+                        </div>
+                    {/key}
+                </div>
             </div>
         </div>
     {/if}
+
+    <div>
+        {#each activities as activity}
+            {#if activity.name != "Spotify"}
+                <div transition:fade={{ duration: 200 }}>
+                    <div class="relative">
+                        <div class="text-ctp-subtext0">playing
+                            <span class="text-ctp-text">{activity.name}</span>
+                        </div>
+                        <div class="relative left-5">
+                            {activity.state}
+                        </div>
+                    </div>
+                </div>
+            {/if}
+        {/each}
+    </div>
 </div>
