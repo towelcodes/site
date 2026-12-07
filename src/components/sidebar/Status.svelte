@@ -86,6 +86,14 @@
 </script>
 
 <div class="flex flex-col gap-2 overflow-clip">
+    {#each activities as activity}
+        {#if activity.name == "Custom Status"}
+            <blockquote class="italic text-ctp-subtext0 pl-2 border-l-2 border-ctp-surface0">
+                "{activity.state}"
+            </blockquote>
+        {/if}
+    {/each}
+
     {#key online_status}
         <div class="w-min px-2 flex" transition:fade={{ duration: 200 }}>
             <svg
@@ -123,15 +131,15 @@
 
     <div>
         {#each activities as activity}
-            {#if activity.name != "Spotify"}
+            {#if activity.name != "Spotify" && activity.name != "Custom Status"}
                 <div transition:fade={{ duration: 200 }}>
                     <div class="relative">
                         <div class="text-ctp-subtext0">playing
                             <span class="text-ctp-text">{activity.name}</span>
                         </div>
-                        <div class="relative left-5">
+                        <blockquote class="text-ctp-subtext0 pl-2 border-l-2 border-ctp-surface0">
                             {activity.state}
-                        </div>
+                        </blockquote>
                     </div>
                 </div>
             {/if}

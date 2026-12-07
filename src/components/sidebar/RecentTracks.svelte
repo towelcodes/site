@@ -2,35 +2,27 @@
     import { onMount } from "svelte";
     import { blur } from "svelte/transition";
 
-    interface ListenBrainzRecording {
-        artist_name: string;
-        artists: {
-            artist_credit_name: string;
-            artist_mbid?: string;
-        }[];
-        release_name: string;
-        track_name: string;
-        listen_count: number;
-        recording_mbid: string;
-        release_mbid: string;
-        caa_release_mbid: string;
-        caa_recording_mbid: string;
+    const MALOJA_API = "https://maloja.towel.codes/apis/mlj_1";
+
+    interface MalojaTrack {
+      artists: string[];
+      title: string;
+      album: {
+        artists: string[];
+        albumtitle: string;
+      };
     }
 
-    interface SongsResponse {
-        payload: {
-            count: number;
-            total_recording_count: number;
-            recordings: ListenBrainzRecording[];
-        };
+    interface MalojaRanking {
+      scrobbles: number;
+      track: MalojaTrack;
+      track_id: number;
+      rank: number;
     }
 
-    interface AlbumsResponse {
-        payload: {
-            count: number;
-            total_recording_count: number;
-            recordings: ListenBrainzRecording[];
-        };
+    interface MalojaTracksResponse {
+      status: string;
+      list: MalojaRanking[];
     }
 
     // position a fixed popup so it never overflows the viewport; if it would go
@@ -82,25 +74,55 @@
         };
     }
 
-    let recordings: ListenBrainzRecording[] = $state([]);
+    let rankings: MalojaRanking[] = $state([]);
+    let scrobbleCount = $state(0);
+
+    async function loadSongs() {
+      const res = await fetch(MALOJA_API + "/charts/tracks?" + new URLSearchParams({
+        from: "thisweek"
+      }));
+      if (!res.ok) {
+          console.error(res);
+          return;
+      }
+      const data = (await res.json()) as MalojaTracksResponse;
+      rankings = data.list.slice(0, 5);
+    }
+
+    async function loadScrobbles() {
+      const malojaRes = await fetch(MALOJA_API + "/numscrobbles?" + new URLSearchParams({
+        from: "thisweek"
+      }).toString());
+      if (!malojaRes.ok) {
+          console.error(malojaRes);
+          return;
+      }
+      const scrobbleData = (await malojaRes.json()) as {
+        status: string;
+        amount: number;
+      };
+      console.log(scrobbleData);
+      scrobbleCount = scrobbleData.amount;
+    }
 
     // load data
     onMount(async () => {
-        const res = await fetch("/music/songs");
-        if (!res.ok) {
-            console.error(res);
-            return;
-        }
-        const data = (await res.json()) as SongsResponse;
-        recordings = data.payload.recordings;
+      await loadSongs();
+     await loadScrobbles();
     });
 </script>
 
 <div>
+    <div class="text-ctp-subtext0">listened to
+        <span class="text-ctp-text font-bold">{scrobbleCount}</span>
+        tracks
+        this week
+    </div>
+
     <div class="text-ctp-subtext0">top tracks this week</div>
 
     <div class="w-xs h-16 bg-ctp-surface0 border-ctp-surface0 border-4 rounded">
-        {#if recordings.length === 0}
+        {#if rankings.length === 0}
             <div
                 class="flex h-full items-center px-2 font-pixel text-ctp-subtext0"
             >
@@ -110,17 +132,15 @@
             <div
                 class="inline-flex items-center justify-center gap-2 h-full w-max"
             >
-                {#each recordings as recording}
+                {#each rankings as ranking}
                     <div
                         class="group relative shrink-0 flex gap-1 border-0 border-ctp-surface1 hover:border-2 transition ease-out"
                         transition:blur={{ duration: 200 }}
                     >
                         <div class="hover:scale-125 transition ease-out">
                             <img
-                                src={recording.release_mbid
-                                    ? `/music/cover/${recording.caa_release_mbid}`
-                                    : "/placeholder.svg"}
-                                alt={recording.track_name}
+                                src={`/music/cover/ml_t${ranking.track_id}?albumtitle=${ranking.track.album.albumtitle}&albumartist=${ranking.track.album.artists[0]}`}
+                                alt={ranking.track.title}
                                 class="h-14 w-14 overflow-clip transition-opacity opacity-0 bg-ctp-crust"
                                 onload={(e) => {
                                     e.currentTarget.classList.replace(
@@ -135,10 +155,12 @@
                             class="hidden group-hover:block fixed w-min text-nowrap text-tiny *:bg-ctp-surface2 *:px-1"
                         >
                             <div class="leading-2.5">
-                                {recording.track_name}
+                                {ranking.track.title}
                             </div>
                             <div class="text-ctp-subtext0">
-                                {recording.artist_name}
+                                {#each ranking.track.artists as artist, i}
+                                    {artist}{ranking.track.artists.length > 1 && i < ranking.track.artists.length ? "," : ""}
+                                {/each}
                             </div>
                         </div>
                     </div>
