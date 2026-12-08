@@ -72,8 +72,17 @@
         0% {
             transform: translate(0);
         }
-        100$ {
+        100% {
             transform: translate(-50%);
+        }
+    }
+
+    --animate-scroll: scroll 32s linear infinite;
+    @keyframes scroll {
+        from {
+            transform: translateX(0);
+        } to {
+            transform: translateX(calc(-100% - 0.5rem));
         }
     }
 }

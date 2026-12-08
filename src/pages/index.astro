@@ -3,6 +3,7 @@ import "../styles/global.css";
 import Layout from "../layouts/Layout.astro";
 import Footer from "../components/Footer.astro";
 import { BASE_GITHUB } from "astro:env/client";
+import Carousel from "../components/Carousel.svelte";
 ---
 
 <Layout title="home">
@@ -10,9 +11,8 @@ import { BASE_GITHUB } from "astro:env/client";
         <div class="prose">
             <h1 class="drop-shadow-glow drop-shadow-ctp-green">hello!</h1>
             <p class="text-xl">
-                i'm a <span>17 y/o</span> developer from <span
-                    >london, england</span
-                >.<br />
+                i'm a <span>17 y/o</span> developer from{" "}
+                <span>london, england</span>.
             </p>
         </div>
 
@@ -20,13 +20,19 @@ import { BASE_GITHUB } from "astro:env/client";
             <h3>code</h3>
             <p>
                 i focus on learning rust, but i can also write typescript,
-                kotlin, and various other languages.<br />
-                i'm currently working on <strong
-                    ><a href={BASE_GITHUB}>this website</a></strong
-                >, a <strong>rhythm game</strong>, and whatever else i feel like
+                kotlin, and various other languages.
+                <br />
+                i'm currently working on
+                <strong>
+                    <a href={BASE_GITHUB}>this website</a>
+                </strong>
+                , a <strong>rhythm game</strong>, and whatever else i feel like
             </p>
+
             <h3>games</h3>
-            <p>i like rhythm games</p>
+            <div class="my-3">
+                <Carousel client:load />
+            </div>
             <div class="flex flex-row gap-12">
                 <div>
                     <p>at home, i play:</p>
@@ -35,8 +41,10 @@ import { BASE_GITHUB } from "astro:env/client";
                             <a
                                 href="https://osu.ppy.sh/users/23581678"
                                 class="text-ctp-pink"
-                                target="_blank">osu!mania</a
+                                target="_blank"
                             >
+                                osu!mania
+                            </a>
                         </li>
                         <li>muse dash</li>
                         <li>minecraft</li>
@@ -47,7 +55,9 @@ import { BASE_GITHUB } from "astro:env/client";
                 <div>
                     <p>at the arcade, i play:</p>
                     <ul class="mt-0">
-                        <li>sdvx <i class="text-ctp-subtext0">(main)</i></li>
+                        <li>
+                            sdvx <i class="text-ctp-subtext0">(main)</i>
+                        </li>
                         <li>museca</li>
                         <li>dancerush</li>
                         <li>iidx</li>
@@ -60,26 +70,32 @@ import { BASE_GITHUB } from "astro:env/client";
                 other things that interest me include:
                 <ul class="mt-0">
                     <li>
-                        <strong>video editing</strong>; i'm <small
-                            >(slowly)</small
-                        > learning after effects
+                        <strong>video editing</strong>; i'm
+                        <small>(slowly)</small> learning after effects
                     </li>
                     <li>
-                        <strong>japanese</strong>; i'm learning with anki and <a
+                        <strong>japanese</strong>; i'm learning with anki and
+                        <a
                             href="https://www.youtube.com/playlist?list=PLg9uYxuZf8x_A-vcqqyOFZu06WlhnypWj"
-                            target="_blank">cure dolly</a
+                            target="_blank"
                         >
+                            cure dolly
+                        </a>
                     </li>
                     <li>
-                        <strong>music & music production</strong>; see my <a
-                            href="/music">music</a
-                        > page; i'm slowly learning fl
+                        <strong>music & music production</strong>; see my
+                        <a href="/music">music</a> page or{" "}
+                        <a href="https://maloja.towel.codes">maloja</a>; i'm
+                        slowly learning fl
                     </li>
                     <li>
-                        <strong>anime and manga</strong>; see my <a
+                        <strong>anime and manga</strong>; see my
+                        <a
                             href="https://anilist.co/user/teatowel"
-                            target="_blank">anilist</a
+                            target="_blank"
                         >
+                            anilist
+                        </a>
                     </li>
                     <li>
                         <strong>digital art</strong> (one day i will learn...)
