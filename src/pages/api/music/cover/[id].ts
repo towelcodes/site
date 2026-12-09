@@ -1,3 +1,6 @@
+import { env } from "cloudflare:workers";
+
+export const prerender = false;
 const MALOJA_BASE = "https://maloja.towel.codes";
 
 async function getMalojaUrl(id: string, opt: {
@@ -16,8 +19,8 @@ async function getMalojaUrl(id: string, opt: {
   }
 
   const res = await fetch(MALOJA_BASE + "/apis/mlj_1/albuminfo?" + new URLSearchParams({
-    albumtitle: opt.albumtitle,
-    albumartist: opt.albumartist,
+    albumtitle: opt.albumtitle ?? "",
+    albumartist: opt.albumartist ?? "",
   }).toString());
   if (!res.ok) {
     console.error("maloja: api request failed with "+res.status, res);
@@ -26,9 +29,11 @@ async function getMalojaUrl(id: string, opt: {
   if (data) {
     return MALOJA_BASE + "/image?album_id=" + data.id;
   }
+
+  return null;
 }
 
-export const onRequest: PagesFunction<Env> = async ({ env, params, request }) => {
+export async function GET({ params, request }: Astro) {
   const id = <string> params.id;
   const key = `cover/${id}`;
 
@@ -55,11 +60,15 @@ export const onRequest: PagesFunction<Env> = async ({ env, params, request }) =>
     id.toLowerCase().startsWith("ml_")
       ? (
         await getMalojaUrl(id, {
-          albumtitle,
-          albumartist
+          albumtitle: albumtitle ?? undefined,
+          albumartist: albumartist ?? undefined,
       })
       )
       : `https://coverartarchive.org/release/${params.id}/front-250`;
+
+  if (!url) {
+    return new Response("missing required", { status: 403 });
+  }
 
   const res = await fetch(url);
 
@@ -76,4 +85,4 @@ export const onRequest: PagesFunction<Env> = async ({ env, params, request }) =>
       "Cache-Control": "public, max-age=31536000, immutable",
     },
   });
-};
+}

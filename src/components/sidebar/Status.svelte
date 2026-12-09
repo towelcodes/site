@@ -24,7 +24,7 @@
     let last_check = 0;
     function updateFromMusicbrainz() {
         if (listening_to_spotify || !online) return;
-        fetch("/music/nowplaying").then((res) => {
+        fetch("/api/music/nowplaying").then((res) => {
             last_check = Date.now();
             const data = res.json() as Promise<NowPlayingResponse>;
             data.then((d) => {

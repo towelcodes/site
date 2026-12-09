@@ -139,7 +139,7 @@
                     >
                         <div class="hover:scale-125 transition ease-out">
                             <img
-                                src={`/music/cover/ml_t${ranking.track_id}?albumtitle=${ranking.track.album.albumtitle}&albumartist=${ranking.track.album.artists[0]}`}
+                                src={`/api/music/cover/ml_t${ranking.track_id}?albumtitle=${ranking.track.album.albumtitle}&albumartist=${ranking.track.album.artists[0]}`}
                                 alt={ranking.track.title}
                                 class="h-14 w-14 overflow-clip transition-opacity opacity-0 bg-ctp-crust"
                                 onload={(e) => {

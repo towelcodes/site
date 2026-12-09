@@ -61,7 +61,7 @@ const musicLoader: Loader = {
         title: release.title,
         artist: artist,
         date: release.date,
-        cover: `/music/cover/${release.id}`,
+        cover: `/api/music/cover/${release.id}`,
       };
       store.set({
         id: release.id,

@@ -1,20 +1,19 @@
 {
-    "name": "teatowel",
-    "compatibility_date": "2023-02-19",
-    "assets": {
-      "directory": "./dist/client",
-    },
-    "main": "./dist/worker/index.js",
-    "kv_namespaces": [
-      {
-        "binding": "api_cache",
-        "id": "682b3fa6572a4e2a9be9737cc52405c9",
-      }
-    ],
-    "r2_buckets": [
-      {
-        "bucket_name": "site-cache",
-        "binding": "site_cache",
-      }
-    ],
+	"name": "teatowel",
+	"compatibility_date": "2026-07-30",
+	"assets": {
+		"directory": "./dist/client",
+	},
+	"kv_namespaces": [
+		{
+			"binding": "api_cache",
+			"id": "682b3fa6572a4e2a9be9737cc52405c9",
+		}
+	],
+	"r2_buckets": [
+		{
+			"bucket_name": "site-cache",
+			"binding": "site_cache",
+		}
+	],
 }

@@ -7,7 +7,7 @@
     let titles: MediaItem[] = $state([]);
 
     async function load() {
-      const res = await (await fetch("/passport")).json() as PassportResponse;
+      const res = await (await fetch("/api/passport")).json() as PassportResponse;
       res.games.entries.slice(0, 16).forEach((entry) => {
         titles.push(entry.media_items);
       });
