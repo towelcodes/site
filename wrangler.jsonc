@@ -4,6 +4,13 @@
 	"assets": {
 		"directory": "./dist/client",
 	},
+	"observability": {
+    "logs": {
+      "enabled": true,
+      "invocation_logs": true,
+      "persist": true
+    }
+  },
 	"kv_namespaces": [
 		{
 			"binding": "api_cache",

@@ -8,7 +8,7 @@ import tailwindcss from "@tailwindcss/vite";
 export default defineConfig({
   integrations: [svelte()],
 
-  outDir: "./dist/client",
+  outDir: "./dist",
 
   env: {
     schema: {
