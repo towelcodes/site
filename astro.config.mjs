@@ -8,9 +8,7 @@ import tailwindcss from "@tailwindcss/vite";
 export default defineConfig({
   integrations: [svelte()],
 
-  image: {
-    domains: ["skillicons.dev"],
-  },
+  outDir: "./dist/client",
 
   env: {
     schema: {
