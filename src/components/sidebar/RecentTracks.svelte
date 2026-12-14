@@ -76,10 +76,11 @@
 
     let rankings: MalojaRanking[] = $state([]);
     let scrobbleCount = $state(0);
+    const oneWeekAgo = new Date(Date.now() - (1000*60*60*24*7)).toISOString().split("T")[0].replaceAll("-", "/");
 
     async function loadSongs() {
       const res = await fetch(MALOJA_API + "/charts/tracks?" + new URLSearchParams({
-        from: "thisweek"
+        from: oneWeekAgo,
       }));
       if (!res.ok) {
           console.error(res);
@@ -91,7 +92,7 @@
 
     async function loadScrobbles() {
       const malojaRes = await fetch(MALOJA_API + "/numscrobbles?" + new URLSearchParams({
-        from: "thisweek"
+        from: oneWeekAgo,
       }).toString());
       if (!malojaRes.ok) {
           console.error(malojaRes);
@@ -116,10 +117,10 @@
     <div class="text-ctp-subtext0">listened to
         <span class="text-ctp-text font-bold">{scrobbleCount}</span>
         tracks
-        this week
+        in the past week
     </div>
 
-    <div class="text-ctp-subtext0">top tracks this week</div>
+    <div class="text-ctp-subtext0">top tracks</div>
 
     <div class="w-xs h-16 bg-ctp-surface0 border-ctp-surface0 border-4 rounded">
         {#if rankings.length === 0}
@@ -132,7 +133,7 @@
             <div
                 class="inline-flex items-center justify-center gap-2 h-full w-max"
             >
-                {#each rankings as ranking}
+                {#each rankings as ranking, i}
                     <div
                         class="group relative shrink-0 flex gap-1 border-0 border-ctp-surface1 hover:border-2 transition ease-out"
                         transition:blur={{ duration: 200 }}
@@ -152,15 +153,20 @@
                         </div>
                         <div
                             use:keepInViewport
-                            class="hidden group-hover:block fixed w-min text-nowrap text-tiny *:bg-ctp-surface2 *:px-1"
+                            class="hidden group-hover:flex items-center gap-1 fixed w-min text-nowrap text-tiny bg-ctp-surface2 px-1"
                         >
-                            <div class="leading-2.5">
-                                {ranking.track.title}
+                            <div class="bg-ctp-surface1 rounded h-max text-sm px-1">
+                                #{i+1}
                             </div>
-                            <div class="text-ctp-subtext0">
-                                {#each ranking.track.artists as artist, i}
-                                    {artist}{ranking.track.artists.length > 1 && i < ranking.track.artists.length ? "," : ""}
-                                {/each}
+                            <div class="grow">
+                                <div class="leading-2.5">
+                                    {ranking.track.title}
+                                </div>
+                                <div class="text-ctp-subtext0">
+                                    {#each ranking.track.artists as artist, i}
+                                        {artist}{ranking.track.artists.length > 1 && i < ranking.track.artists.length ? "," : ""}
+                                    {/each}
+                                </div>
                             </div>
                         </div>
                     </div>
